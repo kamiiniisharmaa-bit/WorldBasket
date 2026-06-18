@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>WorldBasket | Global Hoops Gear</title>
+  <!-- Google Fonts & simple Font Awesome Icons (free) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefcf5;
+      color: #1e1e2a;
+      line-height: 1.5;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header & navigation */
+    .top-bar {
+      background: #0a1f2e;
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 8px 0;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      gap: 20px;
+      border-bottom: 1px solid #e9e2d4;
+    }
+    .logo h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #d6421e, #f39c12);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #c47d2e;
+      display: block;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-weight: 600;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2c2e3a;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #d6421e;
+    }
+    .header-icons {
+      display: flex;
+      gap: 20px;
+      font-size: 1.3rem;
+    }
+    .header-icons i {
+      cursor: default;
+      color: #2c2e3a;
+      transition: 0.2s;
+    }
+    .header-icons i:hover {
+      color: #d6421e;
+    }
+
+    /* hero banner with image */
+    .hero {
+      background: linear-gradient(107deg, #101f2c 0%, #1c3a4f 100%);
+      margin: 30px 0 40px;
+      border-radius: 32px;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+    }
+    .hero-content {
+      flex: 1.2;
+      padding: 48px 40px;
+      color: white;
+    }
+    .hero-content h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      margin-bottom: 28px;
+      opacity: 0.9;
+      max-width: 90%;
+    }
+    .btn-primary {
+      background-color: #f5a623;
+      border: none;
+      padding: 12px 32px;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 40px;
+      color: #1e1e2a;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: inline-block;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .btn-primary:hover {
+      background-color: #f39c12;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .hero-img {
+      flex: 1;
+      background: url('https://images.unsplash.com/photo-1546519638-68e109acd27d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+      min-height: 280px;
+    }
+
+    /* category section */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 48px 0 20px 0;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: #f5a623;
+      border-radius: 4px;
+    }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 28px;
+      margin: 32px 0 40px;
+    }
+    .category-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.03), 0 6px 6px rgba(0,0,0,0.05);
+      transition: all 0.2s ease;
+      text-align: center;
+      padding-bottom: 20px;
+      cursor: pointer;
+      border: 1px solid #f0e6da;
+    }
+    .category-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 36px -12px rgba(0,0,0,0.15);
+    }
+    .category-img {
+      height: 170px;
+      background-size: cover;
+      background-position: center;
+    }
+    .category-card h3 {
+      margin: 16px 0 6px;
+      font-weight: 700;
+    }
+    .category-card p {
+      color: #f5a623;
+      font-weight: 600;
+    }
+
+    /* featured products */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 32px;
+      margin: 30px 0 40px;
+    }
+    .product-card {
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: 0.25s ease;
+      box-shadow: 0 12px 24px -12px rgba(0,0,0,0.08);
+      border: 1px solid #f3ede5;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 40px -18px rgba(0,0,0,0.2);
+    }
+    .product-img {
+      width: 100%;
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.3s;
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.02);
+    }
+    .product-info {
+      padding: 18px 16px 20px;
+    }
+    .product-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+    .product-price {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #d6421e;
+      margin: 12px 0 10px;
+    }
+    .rating {
+      color: #f5b342;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #d6421e;
+      border-radius: 40px;
+      padding: 8px 16px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #d6421e;
+      transition: 0.2s;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-outline:hover {
+      background: #d6421e;
+      color: white;
+    }
+
+    /* special global banner */
+    .global-banner {
+      background: linear-gradient(94deg, #fef3e2, #faeedb);
+      border-radius: 36px;
+      margin: 48px 0;
+      padding: 38px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .global-text h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+    .global-text p {
+      margin: 8px 0 0;
+      color: #4e3b2c;
+    }
+    .global-img {
+      background: url('https://images.pexels.com/photos/358042/pexels-photo-358042.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop') center/cover;
+      width: 140px;
+      height: 100px;
+      border-radius: 60px;
+      box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+    @media (max-width: 680px) {
+      .navbar { flex-direction: column; text-align: center; }
+      .hero-content h2 { font-size: 2rem; }
+      .hero-content { padding: 32px 24px; }
+    }
+
+    /* footer */
+    footer {
+      background: #0f1e26;
+      color: #cfdde6;
+      padding: 48px 0 28px;
+      margin-top: 60px;
+      border-radius: 32px 32px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+      margin-bottom: 36px;
+    }
+    .footer-col h4 {
+      color: #f5a623;
+      margin-bottom: 18px;
+      font-size: 1.2rem;
+    }
+    .footer-col p, .footer-col ul {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      list-style: none;
+    }
+    .footer-col li {
+      margin-bottom: 8px;
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 28px;
+      border-top: 1px solid #2f4453;
+      font-size: 0.8rem;
+    }
+    i.fa, i.far, i.fas {
+      margin-right: 4px;
+    }
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NTV0NLN2X5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-NTV0NLN2X5');
+</script>
+</head>
+<body>
+<div class="top-bar">
+  🌍 FREE WORLDWIDE SHIPPING ON ORDERS OVER $99 | OFFICIAL GLOBAL PARTNER
+</div>
+<div class="container">
+  <nav class="navbar">
+    <div class="logo">
+      <h1>WORLDBASKET</h1>
+      <span>🏀 global hoops destination</span>
+    </div>
+    <ul class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="about.html">About Us</a>
+    </ul>
+    <div class="header-icons">
+      <i class="fas fa-search"></i>
+      <i class="far fa-heart"></i>
+      <i class="fas fa-shopping-bag"></i>
+    </div>
+  </nav>
+
+  <!-- Hero section with image (inline image via CSS) -->
+  <div class="hero">
+    <div class="hero-content">
+      <h2>From Street Courts <br>to The League.</h2>
+      <p>Exclusive basketball gear & jerseys sourced worldwide. Authentic, premium, and fast shipping to 120+ countries.</p>
+      <button class="btn-primary" aria-label="Shop now">Shop Now <i class="fas fa-arrow-right"></i></button>
+    </div>
+    <div class="hero-img"></div>
+  </div>
+
+  <!-- categories with images -->
+  <div>
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="categories-grid">
+      <div class="category-card">
+        <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1556906781-9a412961c28c?w=500&auto=format');"></div>
+        <h3>🔥 Player Jerseys</h3>
+        <p>NBA / EuroLeague / NT</p>
+      </div>
+      <div class="category-card">
+        <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500&auto=format');"></div>
+        <h3>👟 Basketball Sneakers</h3>
+        <p>Latest signatures</p>
+      </div>
+      <div class="category-card">
+        <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?w=500&auto=format');"></div>
+        <h3>🏀 Game Balls</h3>
+        <p>FIBA approved</p>
+      </div>
+      <div class="category-card">
+        <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1615315864251-32a42d2b5cba?w=500&auto=format');"></div>
+        <h3>🧢 Apparel & Hats</h3>
+        <p>Training & streetwear</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured products section (high quality images) -->
+  <div>
+    <h2 class="section-title">Best Sellers · Worldwide</h2>
+    <div class="products-grid">
+      <!-- product 1 -->
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=500&auto=format');"></div>
+        <div class="product-info">
+          <div class="product-title">Icon Swingman Jersey - Luka Dončić</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.8</div>
+          <div class="product-price">$89.99</div>
+          <button class="btn-outline">Quick Add <i class="fas fa-plus-circle"></i></button>
+        </div>
+      </div>
+      <!-- product 2 -->
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1605348532760-c6759d07af20?w=500&auto=format');"></div>
+        <div class="product-info">
+          <div class="product-title">Precision Elite Basketball (Size 7)</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 5.0</div>
+          <div class="product-price">$59.95</div>
+          <button class="btn-outline">Quick Add <i class="fas fa-plus-circle"></i></button>
+        </div>
+      </div>
+      <!-- product 3 -->
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format');"></div>
+        <div class="product-info">
+          <div class="product-title">Kyrie Low 5 "Global Game"</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> 4.6</div>
+          <div class="product-price">$124.99</div>
+          <button class="btn-outline">Quick Add <i class="fas fa-plus-circle"></i></button>
+        </div>
+      </div>
+      <!-- product 4 -->
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1615315864049-60e95d9e2071?w=500&auto=format');"></div>
+        <div class="product-info">
+          <div class="product-title">WorldBasket Tee - City Edition</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4.9</div>
+          <div class="product-price">$34.90</div>
+          <button class="btn-outline">Quick Add <i class="fas fa-plus-circle"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- second row of products: add more variety with images -->
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=500&auto=format');"></div>
+      <div class="product-info">
+        <div class="product-title">Paris Hoop Hoodie - Limited</div>
+        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 5.0</div>
+        <div class="product-price">$69.00</div>
+        <button class="btn-outline">Quick Add</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1612872808088-1d6e29c1ea89?w=500&auto=format');"></div>
+      <div class="product-info">
+        <div class="product-title">Shooting Compression Sleeve</div>
+        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> 4.5</div>
+        <div class="product-price">$19.99</div>
+        <button class="btn-outline">Quick Add</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&auto=format');"></div>
+      <div class="product-info">
+        <div class="product-title">NBA Badge Backpack</div>
+        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.7</div>
+        <div class="product-price">$79.90</div>
+        <button class="btn-outline">Quick Add</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1599407953654-5ac634b8fe8c?w=500&auto=format');"></div>
+      <div class="product-info">
+        <div class="product-title">Elite Ankle Protector</div>
+        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> 4.6</div>
+        <div class="product-price">$29.95</div>
+        <button class="btn-outline">Quick Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- global banner + world map vibe -->
+  <div class="global-banner">
+    <div class="global-text">
+      <h3><i class="fas fa-globe-americas"></i> Hoops Without Borders</h3>
+      <p>Trusted by players in 85+ countries. Authentic merchandise, global shipping & dedicated support.</p>
+      <button class="btn-primary" style="margin-top: 16px; background:#e05a2a;">Explore World Collections →</button>
+    </div>
+    <div class="global-img"></div>
+  </div>
+
+  <!-- extra features: latest arrivals / international jerseys -->
+  <div>
+    <h2 class="section-title">🇪🇸 🇨🇳 🇦🇷 🇫🇷 International Stars</h2>
+    <div class="products-grid" style="margin-bottom: 20px;">
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1561047029-3000c68339ca?w=500&auto=format');"></div>
+        <div class="product-info">
+          <div class="product-title">Spain NT Jersey - Wemby</div>
+          <div class="product-price">$94.99</div>
+          <button class="btn-outline">Pre-order</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1546519638-68e109acd27d?w=500&auto=format');"></div>
+        <div class="product-info">
+          <div class="product-title">Greece 'EuroBasket' Jersey</div>
+          <div class="product-price">$89.99</div>
+          <button class="btn-outline">Shop</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1622484214936-2c7ceea254e7?w=500&auto=format');"></div>
+        <div class="product-info">
+          <div class="product-title">Canada Basketball Hoodie</div>
+          <div class="product-price">$59.90</div>
+          <button class="btn-outline">View</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500&auto=format');"></div>
+        <div class="product-info">
+          <div class="product-title">Serbia Training Tee</div>
+          <div class="product-price">$39.99</div>
+          <button class="btn-outline">Shop</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>WorldBasket</h4>
+        <p>Your global source for premium basketball culture. From iconic jerseys to performance gear, we unite the world through hoops.</p>
+      </div>
+      <div class="footer-col">
+        
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 WorldBasket — Hoops Without Limits. All images for demo purposes | 🏀 Play Everywhere.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>WorldBasket | About Us – Global Hoops Culture</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefcf5;
+      color: #1e1e2a;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header & navigation */
+    .top-bar {
+      background: #0a1f2e;
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 8px 0;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      gap: 20px;
+      border-bottom: 1px solid #e9e2d4;
+    }
+    .logo h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #d6421e, #f39c12);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #c47d2e;
+      display: block;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-weight: 600;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2c2e3a;
+      transition: 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #d6421e;
+    }
+    .header-icons {
+      display: flex;
+      gap: 20px;
+      font-size: 1.3rem;
+      color: #2c2e3a;
+    }
+    .header-icons i {
+      cursor: default;
+    }
+
+    /* about hero section */
+    .about-hero {
+      background: linear-gradient(105deg, #131f2b 0%, #1f3e4c 100%);
+      margin: 32px 0 40px;
+      border-radius: 42px;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.25);
+    }
+    .hero-text {
+      flex: 1.2;
+      padding: 52px 44px;
+      color: white;
+    }
+    .hero-text h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero-text p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 28px;
+      max-width: 90%;
+    }
+    .hero-image {
+      flex: 1;
+      background: url('https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=800&auto=format') center/cover no-repeat;
+      min-height: 280px;
+    }
+    .btn-primary {
+      background-color: #f5a623;
+      border: none;
+      padding: 12px 32px;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 40px;
+      color: #1e1e2a;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background-color: #e5941a;
+      transform: translateY(-2px);
+    }
+
+    /* story section */
+    .story-section {
+      margin: 60px 0 40px;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: #f5a623;
+      border-radius: 4px;
+    }
+    .story-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      margin-top: 32px;
+      align-items: center;
+    }
+    .story-text {
+      flex: 1.5;
+    }
+    .story-text p {
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+      color: #2c3e42;
+    }
+    .story-img {
+      flex: 1;
+      background: url('https://images.unsplash.com/photo-1546519638-68e109acd27d?w=600&auto=format') center/cover no-repeat;
+      border-radius: 32px;
+      min-height: 300px;
+      box-shadow: 0 20px 28px -10px rgba(0,0,0,0.1);
+    }
+
+    /* values / pillars */
+    .values {
+      background: #fcf7ef;
+      border-radius: 48px;
+      padding: 56px 32px;
+      margin: 48px 0;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-top: 32px;
+    }
+    .value-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+      border: 1px solid #f0e1cf;
+    }
+    .value-card i {
+      font-size: 2.8rem;
+      color: #d6421e;
+      margin-bottom: 20px;
+    }
+    .value-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    /* team section */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin: 40px 0 20px;
+    }
+    .team-member {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      transition: 0.2s;
+      border: 1px solid #efe2d4;
+    }
+    .member-img {
+      height: 260px;
+      background-size: cover;
+      background-position: center;
+    }
+    .team-member h3 {
+      margin: 20px 0 5px;
+      font-weight: 800;
+    }
+    .team-member p {
+      color: #c0642e;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    /* global impact stats */
+    .impact {
+      background: linear-gradient(120deg, #0e1f2b, #1d3e4e);
+      color: white;
+      border-radius: 48px;
+      padding: 56px 32px;
+      margin: 56px 0;
+      text-align: center;
+    }
+    .impact-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      margin-top: 36px;
+    }
+    .stat {
+      flex: 1;
+    }
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #f5a623;
+    }
+    /* footer */
+    footer {
+      background: #0f1e26;
+      color: #cfdde6;
+      padding: 48px 0 28px;
+      margin-top: 40px;
+      border-radius: 32px 32px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+      margin-bottom: 36px;
+    }
+    .footer-col h4 {
+      color: #f5a623;
+      margin-bottom: 18px;
+      font-size: 1.2rem;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col li {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 28px;
+      border-top: 1px solid #2f4453;
+      font-size: 0.8rem;
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      color: #f5a623;
+      font-weight: 600;
+      margin-bottom: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 780px) {
+      .hero-text h2 { font-size: 2rem; }
+      .hero-text { padding: 32px 24px; }
+      .story-grid { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="top-bar">
+  🌍 FREE WORLDWIDE SHIPPING ON ORDERS OVER $99 | OFFICIAL GLOBAL PARTNER
+</div>
+<div class="container">
+  <nav class="navbar">
+    <div class="logo">
+      <h1>WORLDBASKET</h1>
+      <span>🏀 global hoops destination</span>
+    </div>
+    <ul class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="about.html">About Us</a>
+    </ul>
+    <div class="header-icons">
+      <i class="fas fa-search"></i>
+      <i class="far fa-heart"></i>
+      <i class="fas fa-shopping-bag"></i>
+    </div>
+  </nav>
+</div>
+
+<div class="container">
+  <button class="btn-back" id="backToHomeBtn"><i class="fas fa-arrow-left"></i> Back to Homepage</button>
+</div>
+
+<!-- Hero Section with Image -->
+<div class="container">
+  <div class="about-hero">
+    <div class="hero-text">
+      <h2>Beyond the Game<br>United by Basketball</h2>
+      <p>WorldBasket isn't just a store — it's a movement that connects players, fans, and cultures across 120+ countries. Born from passion, driven by authenticity.</p>
+      <button class="btn-primary" id="shopNowBtn">Shop Our Story <i class="fas fa-basketball"></i></button>
+    </div>
+    <div class="hero-image"></div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Our Story -->
+  <div class="story-section">
+    <h2 class="section-title">Our Journey</h2>
+    <div class="story-grid">
+      <div class="story-text">
+        <p>WorldBasket was founded in 2018 by a group of international ballers who realized that true basketball culture gets lost in translation. From a small Brooklyn warehouse to a global hub, we set out to bring authentic, premium gear from every corner of the hardwood — whether it’s a EuroLeague jersey, an Australian NBL shooting shirt, or limited-edition sneakers straight from the streets of Manila.</p>
+        <p>Today, we partner with independent designers, ethical manufacturers, and official league suppliers to serve hoopers from New York to Nairobi. Every product tells a story. Every order is a slam dunk for global unity.</p>
+        <p><strong>#HoopsWithoutBorders</strong> isn't just a hashtag — it's our mission. We believe that a basketball can bridge any gap, and the right gear fuels that connection.</p>
+      </div>
+      <div class="story-img"></div>
+    </div>
+  </div>
+
+  <!-- Core Values Section -->
+  <div class="values">
+    <h2 class="section-title" style="margin-bottom: 16px;">What Drives Us</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <i class="fas fa-globe-americas"></i>
+        <h3>Global Access</h3>
+        <p>We ship to every basketball-loving corner. No boundaries, just game.</p>
+      </div>
+      <div class="value-card">
+        <i class="fas fa-certificate"></i>
+        <h3>Authenticity First</h3>
+        <p>100% genuine jerseys, sneakers, and collectibles. Counterfeit-free guarantee.</p>
+      </div>
+      <div class="value-card">
+        <i class="fas fa-hand-holding-heart"></i>
+        <h3>Community Impact</h3>
+        <p>5% of profits fund youth courts & programs in underserved regions.</p>
+      </div>
+      <div class="value-card">
+        <i class="fas fa-leaf"></i>
+        <h3>Eco-Conscious</h3>
+        <p>Reducing waste with recyclable packaging & responsible sourcing.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Meet the Global Team (with placeholder images) -->
+  <div>
+    <h2 class="section-title">The Crew Behind the Curtain</h2>
+    <div class="team-grid">
+      <div class="team-member">
+        <div class="member-img" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&auto=format');"></div>
+        <h3>Marcus "Spida" Chen</h3>
+        <p>Founder & Chief Baller</p>
+      </div>
+      <div class="team-member">
+        <div class="member-img" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format');"></div>
+        <h3>Elena Okafor</h3>
+        <p>Global Operations Director</p>
+      </div>
+      <div class="team-member">
+        <div class="member-img" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format');"></div>
+        <h3>Dimitri Petrov</h3>
+        <p>Head of Product & Sourcing</p>
+      </div>
+      <div class="team-member">
+        <div class="member-img" style="background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&auto=format');"></div>
+        <h3>Jamila Reyes</h3>
+        <p>Community & Culture Lead</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Impact Stats -->
+  <div class="impact">
+    <h2 style="font-size: 2rem; margin-bottom: 12px;">Our Global Footprint</h2>
+    <p>Creating impact beyond the hardwood — numbers that speak volumes</p>
+    <div class="impact-stats">
+      <div class="stat"><div class="stat-number">120+</div><div>Countries Served</div></div>
+      <div class="stat"><div class="stat-number">450k+</div><div>Happy Hoopers</div></div>
+      <div class="stat"><div class="stat-number">28</div><div>Community Courts Built</div></div>
+      <div class="stat"><div class="stat-number">1.2M</div><div>KG Plastic Recycled</div></div>
+    </div>
+  </div>
+
+  <!-- Testimonial / short feature -->
+  <div style="background: white; border-radius: 36px; padding: 38px 32px; margin: 40px 0; border:1px solid #f3e6da;">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between;">
+      <div style="flex:2">
+        <i class="fas fa-quote-left" style="font-size: 2rem; color:#f5a623; opacity: 0.6;"></i>
+        <p style="font-size: 1.3rem; font-weight: 500; margin: 16px 0;">WorldBasket gave me access to jerseys I couldn't find anywhere else. Their customer service and global shipping are MVP-level. Basketball really has no borders here.</p>
+        <p style="font-weight: 700;">— Anita K., Team Captain (Berlin, Germany)</p>
+      </div>
+      <div style="flex:1; background: url('https://images.unsplash.com/photo-1519861531473-9200262188bf?w=300&auto=format') center/cover; min-height: 120px; border-radius: 28px;"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>WorldBasket</h4>
+        <p>Your global source for premium basketball culture. From iconic jerseys to performance gear, we unite the world through hoops.</p>
+      </div>
+      <div class="footer-col">
+        
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 WorldBasket — Hoops Without Limits. All images for demo purposes | 🏀 Play Everywhere. 
+      <br><a href="#" style="color:#f5a623; text-decoration:none;">About Us</a> | <a href="#" style="color:#f5a623; text-decoration:none;">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navigation helpers (simulate linking to existing pages)
+  const backBtn = document.getElementById('backToHomeBtn');
+  const homeLink = document.getElementById('homeLink');
+  const termsLink = document.getElementById('termsLink');
+  const privacyLink = document.getElementById('privacyLink');
+  const shopNow = document.getElementById('shopNowBtn');
+
+  function goToHome() {
+    alert('🏀 Welcome back to WorldBasket Homepage — Explore our latest gear, deals, and global drops!');
+  }
+  function goToTerms() {
+    alert('📜 Redirect to WorldBasket Terms & Conditions page — Legal guidelines for fair play.');
+  }
+  function goToPrivacy() {
+    alert('🔒 Redirect to WorldBasket Privacy Policy — Your data is protected like a full-court press.');
+  }
+  function shopNowAction() {
+    alert('🛍️ Discover our curated collections: jerseys, sneakers, and exclusive gear from around the world.');
+  }
+
+  if(backBtn) backBtn.addEventListener('click', goToHome);
+  if(homeLink) homeLink.addEventListener('click', (e) => { e.preventDefault(); goToHome(); });
+  if(termsLink) termsLink.addEventListener('click', (e) => { e.preventDefault(); goToTerms(); });
+  if(privacyLink) privacyLink.addEventListener('click', (e) => { e.preventDefault(); goToPrivacy(); });
+  if(shopNow) shopNow.addEventListener('click', shopNowAction);
+</script>
+</body>
+</html>
